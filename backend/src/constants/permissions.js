@@ -1,0 +1,53 @@
+import { ROLES } from './roles.js';
+
+export const PERMISSIONS = Object.freeze({
+  USER_VIEW_TEAM: 'user:view_team',
+  USER_MANAGE_ROLES: 'user:manage_roles',
+  USER_MANAGE_STATUS: 'user:manage_status',
+
+  PROJECT_CREATE: 'project:create',
+  PROJECT_VIEW_ALL: 'project:view_all',
+  PROJECT_MANAGE_OWN: 'project:manage_own',
+  PROJECT_MANAGE_ALL: 'project:manage_all',
+  PROJECT_MANAGE_MEMBERS: 'project:manage_members',
+
+  TASK_CREATE: 'task:create',
+  TASK_REASSIGN: 'task:reassign',
+  TASK_MANAGE_ALL: 'task:manage_all',
+
+  DASHBOARD_VIEW_TEAM: 'dashboard:view_team',
+});
+
+export const ROLE_PERMISSIONS = Object.freeze({
+  [ROLES.ADMIN]: [
+    PERMISSIONS.USER_VIEW_TEAM,
+    PERMISSIONS.USER_MANAGE_ROLES,
+    PERMISSIONS.USER_MANAGE_STATUS,
+    PERMISSIONS.PROJECT_CREATE,
+    PERMISSIONS.PROJECT_VIEW_ALL,
+    PERMISSIONS.PROJECT_MANAGE_OWN,
+    PERMISSIONS.PROJECT_MANAGE_ALL,
+    PERMISSIONS.PROJECT_MANAGE_MEMBERS,
+    PERMISSIONS.TASK_CREATE,
+    PERMISSIONS.TASK_REASSIGN,
+    PERMISSIONS.TASK_MANAGE_ALL,
+    PERMISSIONS.DASHBOARD_VIEW_TEAM,
+  ],
+  [ROLES.MANAGER]: [
+    PERMISSIONS.USER_VIEW_TEAM,
+    PERMISSIONS.PROJECT_CREATE,
+    PERMISSIONS.PROJECT_MANAGE_OWN,
+    PERMISSIONS.PROJECT_MANAGE_MEMBERS,
+    PERMISSIONS.TASK_CREATE,
+    PERMISSIONS.TASK_REASSIGN,
+    PERMISSIONS.DASHBOARD_VIEW_TEAM,
+  ],
+  [ROLES.MEMBER]: [
+    PERMISSIONS.TASK_CREATE,
+  ],
+});
+
+export const hasPermission = (role, permission) => {
+  const grants = ROLE_PERMISSIONS[role] || [];
+  return grants.includes(permission);
+};
