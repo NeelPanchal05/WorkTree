@@ -13,10 +13,20 @@ const allowedOrigins = [
   ...vercelOrigins,
 ];
 
+const isVercelPreviewOrAlias = (origin) => {
+  if (!process.env.VERCEL) return false;
+  try {
+    const { protocol, hostname } = new URL(origin);
+    return protocol === 'https:' && hostname.endsWith('.vercel.app');
+  } catch {
+    return false;
+  }
+};
+
 export const corsOptions = {
   origin: (origin, callback) => {
-    // Allow non-browser tools (curl/Postman) or whitelisted browser origins
-    if (!origin || allowedOrigins.includes(origin)) {
+    // Allow non-browser tools (curl/Postman), whitelisted origins, or Vercel *.vercel.app origins
+    if (!origin || allowedOrigins.includes(origin) || isVercelPreviewOrAlias(origin)) {
       return callback(null, true);
     }
     return callback(new Error(`CORS policy blocked origin: ${origin}`));
