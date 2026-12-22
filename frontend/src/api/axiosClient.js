@@ -1,16 +1,7 @@
 import axios from 'axios';
 
-const rawApiUrl = import.meta.env.VITE_API_URL;
-const isLocalhostUrl =
-  typeof rawApiUrl === 'string' && /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?/i.test(rawApiUrl);
-
-const baseURL =
-  !import.meta.env.DEV && isLocalhostUrl
-    ? '/api'
-    : rawApiUrl || (import.meta.env.DEV ? 'http://localhost:5000/api' : '/api');
-
 const axiosClient = axios.create({
-  baseURL,
+  baseURL: '/api',
   withCredentials: true, // Sends HTTP-only cookies automatically
   headers: {
     'Content-Type': 'application/json',
