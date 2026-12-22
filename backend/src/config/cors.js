@@ -1,6 +1,17 @@
 import { env } from './env.js';
 
-const allowedOrigins = env.clientUrl.split(',').map((origin) => origin.trim());
+const vercelOrigins = [
+  process.env.VERCEL_URL,
+  process.env.VERCEL_BRANCH_URL,
+  process.env.VERCEL_PROJECT_PRODUCTION_URL,
+]
+  .filter(Boolean)
+  .map((host) => `https://${host}`);
+
+const allowedOrigins = [
+  ...env.clientUrl.split(',').map((origin) => origin.trim()).filter(Boolean),
+  ...vercelOrigins,
+];
 
 export const corsOptions = {
   origin: (origin, callback) => {

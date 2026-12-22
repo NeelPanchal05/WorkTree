@@ -4,6 +4,7 @@ import helmet from 'helmet';
 import cookieParser from 'cookie-parser';
 import morgan from 'morgan';
 import { env } from './config/env.js';
+import { connectDB } from './config/db.js';
 import { corsOptions } from './config/cors.js';
 import apiRoutes from './routes/index.js';
 import { notFoundHandler, errorHandler } from './middlewares/errorMiddleware.js';
@@ -24,6 +25,16 @@ app.use(cookieParser());
 if (!env.isProduction) {
   app.use(morgan('dev'));
 }
+
+// Ensure MongoDB connection is ready (for serverless environments)
+app.use('/api', async (_req, _res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (err) {
+    next(err);
+  }
+});
 
 // API routes
 app.use('/api', apiRoutes);
