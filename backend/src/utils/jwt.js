@@ -23,7 +23,7 @@ export const verifyToken = (token) => jwt.verify(token, env.jwtSecret);
 export const getCookieOptions = () => ({
   httpOnly: true,
   secure: env.isProduction,
-  sameSite: env.isProduction ? 'none' : 'lax',
+  sameSite: 'lax',
   maxAge: parseDurationToMs(env.jwtExpiresIn),
   path: '/',
 });
@@ -38,7 +38,7 @@ export const clearAuthCookie = (res) => {
   res.clearCookie(env.jwtCookieName, {
     httpOnly: true,
     secure: env.isProduction,
-    sameSite: env.isProduction ? 'none' : 'lax',
+    sameSite: 'lax',
     path: '/',
   });
 };

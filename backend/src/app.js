@@ -11,6 +11,9 @@ import { notFoundHandler, errorHandler } from './middlewares/errorMiddleware.js'
 
 const app = express();
 
+// Trust Vercel's reverse proxy for rate limiting and client IP detection
+app.set('trust proxy', 1);
+
 // Security & request parsing middleware
 app.use(
   helmet({
